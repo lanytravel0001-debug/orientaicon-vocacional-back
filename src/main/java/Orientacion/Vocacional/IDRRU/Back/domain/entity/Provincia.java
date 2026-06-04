@@ -1,0 +1,27 @@
+package Orientacion.Vocacional.IDRRU.Back.domain.entity;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.List;
+
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+@Entity
+public class Provincia extends Base {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_provincia")
+    private Integer idProvincia;
+
+    private String nombre;
+
+    @OneToMany(mappedBy = "provincia", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private List<Municipio> municipios;
+}
